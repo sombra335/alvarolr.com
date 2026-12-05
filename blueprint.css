@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --paper: #ffffff;
   --surface: #fafafa;
   --ink: #0a0a0a;
@@ -18,13 +19,13 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #ffffff;
 }
 
 body {
   font-family: var(--font-body);
   color: var(--ink);
   background-color: var(--paper);
-  /* Seamless SVG mosaic of interlocking rectangular panels */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' fill='%23ffffff'/%3E%3Crect x='0' y='0' width='160' height='120' fill='%23ffffff' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3Crect x='160' y='0' width='160' height='80' fill='%23fafafa' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3Crect x='160' y='80' width='80' height='160' fill='%23ffffff' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3Crect x='240' y='80' width='80' height='120' fill='%23ffffff' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3Crect x='0' y='120' width='80' height='200' fill='%23fafafa' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3Crect x='80' y='120' width='80' height='120' fill='%23ffffff' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3Crect x='240' y='200' width='80' height='120' fill='%23fafafa' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3Crect x='80' y='240' width='160' height='80' fill='%23ffffff' stroke='%230a0a0a' stroke-opacity='0.10' stroke-width='0.5'/%3E%3C/svg%3E");
   background-repeat: repeat;
   line-height: 1.55;
@@ -37,14 +38,13 @@ body {
   padding: 0 1.5rem;
 }
 
-/* Fixed Technical Navigation */
 .topbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: 60px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(4px);
   border-bottom: 1px solid var(--hairline);
   z-index: 50;
@@ -116,7 +116,6 @@ body {
   gap: 0.5rem;
 }
 
-/* Buttons: 0px/2px radius, zero shadow */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -155,7 +154,6 @@ body {
   background: var(--surface);
 }
 
-/* Page & Sections */
 .page {
   padding-top: 60px;
 }
@@ -187,7 +185,6 @@ body {
   line-height: 1;
 }
 
-/* Hero Section */
 .hero-section {
   padding: 5rem 0;
 }
@@ -249,7 +246,6 @@ body {
   gap: 0.75rem;
 }
 
-/* Topology Graph */
 .topology-frame {
   position: relative;
   background: var(--paper);
@@ -293,7 +289,6 @@ body {
   color: var(--muted);
 }
 
-/* Corner Markers (10px x 10px L-shaped) */
 .corner {
   position: absolute;
   width: 10px;
@@ -329,7 +324,6 @@ body {
   border-right: 2px solid var(--ink);
 }
 
-/* Bento Feature Grid */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -433,7 +427,6 @@ body {
   color: var(--muted);
 }
 
-/* Technical Form CTA */
 .cta-box {
   position: relative;
   max-width: 640px;
@@ -502,7 +495,6 @@ body {
   margin-top: 0.25rem;
 }
 
-/* Footer */
 .footer {
   padding: 2rem 0;
   background: var(--paper);
@@ -534,7 +526,6 @@ body {
   text-decoration: underline;
 }
 
-/* Responsive */
 @media (max-width: 860px) {
   .hero-grid {
     grid-template-columns: 1fr;

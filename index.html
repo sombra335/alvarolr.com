@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
   <title>Álvaro López Rodríguez — alvarolr.com</title>
   <meta name="description" content="Sitio personal de Álvaro López Rodríguez." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,7 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./blueprint.css?v=20261205" />
 </head>
 <body>
   <!-- Fixed Technical Navigation -->
@@ -71,30 +72,23 @@
             <span class="corner br"></span>
 
             <svg class="topology-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-              <!-- Outer structural ring -->
               <circle cx="200" cy="200" r="175" fill="none" stroke="#0A0A0A" stroke-opacity="0.16" stroke-width="1" />
-              <!-- Dashed orbit path (r=140) -->
               <circle cx="200" cy="200" r="140" fill="none" stroke="#0A0A0A" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 6" />
               <circle cx="200" cy="200" r="78" fill="none" stroke="#0A0A0A" stroke-opacity="0.12" stroke-width="1" />
 
-              <!-- Crosshair axes -->
               <line x1="200" y1="15" x2="200" y2="385" stroke="#0A0A0A" stroke-opacity="0.08" stroke-width="1" />
               <line x1="15" y1="200" x2="385" y2="200" stroke="#0A0A0A" stroke-opacity="0.08" stroke-width="1" />
 
-              <!-- Orbiting group (20s linear infinite) -->
               <g class="orbit-group">
-                <!-- Connecting lines at 0.2 opacity -->
                 <line x1="200" y1="200" x2="200" y2="60" stroke="#0A0A0A" stroke-opacity="0.2" stroke-width="1" />
                 <line x1="200" y1="200" x2="321.24" y2="270" stroke="#0A0A0A" stroke-opacity="0.2" stroke-width="1" />
                 <line x1="200" y1="200" x2="78.76" y2="270" stroke="#0A0A0A" stroke-opacity="0.2" stroke-width="1" />
 
-                <!-- 3 Orbiting nodes -->
                 <rect x="194" y="54" width="12" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5" />
                 <rect x="315.24" y="264" width="12" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5" />
                 <rect x="72.76" y="264" width="12" height="12" fill="#0A0A0A" />
               </g>
 
-              <!-- Central 16px solid black node -->
               <rect x="192" y="192" width="16" height="16" fill="#0A0A0A" />
             </svg>
 
@@ -116,7 +110,6 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Cell 1 -->
           <article class="bento-cell">
             <div class="cell-label accent-dark">01 // HARDWARE &amp; DIY</div>
             <h3>Electrónica y periféricos propios</h3>
@@ -135,7 +128,6 @@
             </div>
           </article>
 
-          <!-- Cell 2 -->
           <article class="bento-cell">
             <div class="cell-label accent-mid">02 // SOFTWARE &amp; UTILIDADES</div>
             <h3>Herramientas y código abierto</h3>
@@ -154,7 +146,6 @@
             </div>
           </article>
 
-          <!-- Cell 3 -->
           <article id="sistema" class="bento-cell">
             <div class="cell-label accent-dark">03 // INFRAESTRUCTURA WEB</div>
             <h3>Dominio propio y correo</h3>
@@ -168,7 +159,6 @@
             </div>
           </article>
 
-          <!-- Cell 4 -->
           <article class="bento-cell">
             <div class="cell-label accent-mid">04 // PERFIL TÉCNICO</div>
             <h3>Minimalismo funcional</h3>
