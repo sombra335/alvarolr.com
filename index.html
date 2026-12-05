@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Álvaro López Rodríguez — alvarolr.com</title>
+  <meta name="description" content="Página personal de Álvaro López Rodríguez." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">alvarolr.com</div>
+      <h1>Álvaro López Rodríguez</h1>
+      <p class="subtitle">
+        Bienvenido a mi espacio personal en la web. Proyectos, contacto y enlaces en un solo lugar.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:email@alvarolr.com">Contactar</a>
+        <a class="btn secondary" href="#proyectos">Ver proyectos</a>
+      </div>
+    </header>
+
+    <section id="sobre-mi" class="card">
+      <h2>Sobre mí</h2>
+      <p>
+        Hola, soy Álvaro. Esta es mi web personal alojada en GitHub Pages bajo mi propio dominio.
+        Aquí iré compartiendo mis proyectos, ideas y formas de contacto.
+      </p>
+    </section>
+
+    <section id="proyectos" class="card">
+      <h2>Proyectos</h2>
+      <div class="grid">
+        <article class="project">
+          <h3>Proyecto 1</h3>
+          <p>Espacio listo para tu primer proyecto, repositorio o demo.</p>
+        </article>
+        <article class="project">
+          <h3>Proyecto 2</h3>
+          <p>Puedes añadir enlaces a GitHub, webs o aplicaciones propias.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Álvaro López Rodríguez</span>
+      <a href="mailto:email@alvarolr.com">email@alvarolr.com</a>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
