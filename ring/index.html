@@ -14,7 +14,7 @@
   <style>
     :root {
       --paper: #F7F7F5;
-      --surface: rgba(255, 255, 255, 0.86);
+      --surface: rgba(255, 255, 255, 0.78);
       --ink: #111111;
       --muted: #3A3A38;
       --subtle: #6E6E68;
@@ -28,31 +28,30 @@
       background: var(--paper); color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
-      min-height: 150vh;
+      min-height: 165vh;
+    }
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(17,17,17,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,17,17,0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
     #ringCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 1; pointer-events: none;
     }
     .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 28px 18px 80px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      position: relative; z-index: 2;
+      max-width: 440px; margin: 0 auto;
+      padding: 24px 16px 96px 16px;
+      display: flex; flex-direction: column; gap: 14px;
     }
     .card {
       position: relative;
       background: var(--surface);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       padding: 22px 20px;
     }
@@ -75,57 +74,57 @@
       font-family: var(--mono); font-size: 10px; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.08em;
       color: var(--muted); border: 1px solid var(--border); padding: 4px 8px;
-      background: #FFFFFF;
+      background: rgba(255,255,255,0.9);
     }
     h1 {
-      margin: 0 0 8px 0; font-size: 26px; line-height: 1.1;
+      margin: 0 0 8px 0; font-size: 27px; line-height: 1.08;
       letter-spacing: -0.02em; text-transform: uppercase;
     }
     .bio {
       margin: 0; font-family: 'Inter', sans-serif; font-size: 14px;
       line-height: 1.55; color: var(--muted);
     }
-
-    .links-stack {
-      display: flex; flex-direction: column; gap: 10px;
+    .ring-spacer {
+      height: 150px;
+      display: flex; align-items: flex-end; justify-content: center;
+      pointer-events: none;
     }
+    .scroll-hint {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--subtle);
+      background: rgba(247,247,245,0.85); padding: 4px 10px; border: 1px solid var(--border);
+    }
+    .links-stack { display: flex; flex-direction: column; gap: 10px; }
     .link-card {
       position: relative;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       text-decoration: none; color: var(--ink);
       background: var(--surface);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--ink);
       padding: 16px 18px;
       transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
     }
     .link-card:active, .link-card:hover {
-      background: var(--ink); color: #FFFFFF;
-      transform: translateY(-1px);
+      background: var(--ink); color: #FFFFFF; transform: translateY(-1px);
     }
-    .link-card:hover .link-sub, .link-card:active .link-sub {
-      color: #CCCCCC;
-    }
+    .link-card:hover .link-sub, .link-card:active .link-sub { color: #CCCCCC; }
     .link-left { display: flex; flex-direction: column; gap: 3px; }
     .link-title {
       font-family: var(--mono); font-size: 13px; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.06em;
     }
-    .link-sub {
-      font-family: var(--mono); font-size: 11px; color: var(--subtle);
-    }
-    .link-arrow {
-      font-family: var(--mono); font-size: 16px; font-weight: 700;
-    }
+    .link-sub { font-family: var(--mono); font-size: 11px; color: var(--subtle); }
+    .link-arrow { font-family: var(--mono); font-size: 16px; font-weight: 700; }
     .spec-card {
-      font-family: var(--mono); font-size: 11px; color: var(--subtle);
-      line-height: 1.7;
+      font-family: var(--mono); font-size: 11px; color: var(--subtle); line-height: 1.7;
     }
     .spec-card strong { color: var(--ink); }
   </style>
 </head>
 <body>
+  <div class="grid-bg" aria-hidden="true"></div>
   <canvas id="ringCanvas" aria-hidden="true"></canvas>
 
   <main class="wrap">
@@ -142,6 +141,10 @@
         Has escaneado mi anillo NFC personal.
       </p>
     </section>
+
+    <div class="ring-spacer">
+      <span class="scroll-hint">&darr; Desliza para rotar el anillo 3D</span>
+    </div>
 
     <nav class="links-stack" aria-label="Redes y contacto">
       <a class="link-card" href="https://www.instagram.com/alvaro.llpzzz/" target="_blank" rel="noopener noreferrer">
@@ -181,7 +184,6 @@
       <span class="corner tl"></span><span class="corner tr"></span>
       <span class="corner bl"></span><span class="corner br"></span>
       <strong>DISPOSITIVO //</strong> ANILLO CERÁMICO NFC 13.56 MHz<br />
-      <strong>DESPLAZAMIENTO //</strong> DESLIZA PARA ROTAR EL MODELO 3D<br />
       <strong>SISTEMA //</strong> ALVAROLR.COM · MADRID
     </section>
   </main>
@@ -195,43 +197,71 @@
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 0, 5.2);
+      const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 5.6);
 
-      // Glossy black ceramic/tungsten ring band
-      const geo = new THREE.TorusGeometry(1.35, 0.34, 48, 128);
-      geo.scale(1, 1, 1.35);
+      // Procedural studio softbox environment map for glossy black ceramic reflections
+      const envCanvas = document.createElement("canvas");
+      envCanvas.width = 512; envCanvas.height = 256;
+      const ectx = envCanvas.getContext("2d");
+      const bgGrad = ectx.createLinearGradient(0, 0, 0, 256);
+      bgGrad.addColorStop(0, "#1c1c1e");
+      bgGrad.addColorStop(0.5, "#08080a");
+      bgGrad.addColorStop(1, "#18181a");
+      ectx.fillStyle = bgGrad;
+      ectx.fillRect(0, 0, 512, 256);
+      // Crisp studio light strips
+      ectx.fillStyle = "#ffffff";
+      ectx.fillRect(40, 22, 160, 24);
+      ectx.fillRect(300, 48, 170, 18);
+      ectx.fillStyle = "rgba(255,255,255,0.75)";
+      ectx.fillRect(90, 190, 220, 14);
+      ectx.fillRect(380, 130, 80, 50);
+
+      const envTex = new THREE.CanvasTexture(envCanvas);
+      envTex.mapping = THREE.EquirectangularReflectionMapping;
+      envTex.colorSpace = THREE.SRGBColorSpace;
+      scene.environment = envTex;
+
+      // Realistic comfort-fit ceramic band profile using LatheGeometry
+      const pts = [];
+      const R = 1.28; // inner radius
+      const W = 0.72; // band width
+      const T = 0.24; // thickness
+      const steps = 28;
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const r = R + T * 0.5 + Math.cos(a) * (T * 0.5);
+        const y = Math.sin(a) * (W * 0.5);
+        pts.push(new THREE.Vector2(r, y));
+      }
+      const geo = new THREE.LatheGeometry(pts, 128);
+      geo.computeVertexNormals();
 
       const mat = new THREE.MeshPhysicalMaterial({
-        color: 0x0b0b0d,
-        metalness: 0.86,
-        roughness: 0.14,
+        color: 0x09090b,
+        metalness: 0.92,
+        roughness: 0.08,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.06,
-        reflectivity: 1.0
+        clearcoatRoughness: 0.04,
+        envMapIntensity: 2.2
       });
 
       const ring = new THREE.Mesh(geo, mat);
-      ring.rotation.set(0.55, -0.45, 0.25);
+      ring.rotation.set(0.75, 0.35, -0.35);
       scene.add(ring);
 
-      // Studio rim lighting for glossy highlights on black ceramic
-      const ambient = new THREE.AmbientLight(0xffffff, 0.7);
-      scene.add(ambient);
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
-      keyLight.position.set(4, 5, 5);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+      keyLight.position.set(4, 5, 6);
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0xffffff, 2.4);
-      rimLight.position.set(-5, -3, 2);
+      const rimLight = new THREE.DirectionalLight(0xffffff, 1.8);
+      rimLight.position.set(-5, -3, 3);
       scene.add(rimLight);
-
-      const topLight = new THREE.PointLight(0xffffff, 2.0, 20);
-      topLight.position.set(0, 4, -2);
-      scene.add(topLight);
 
       let targetScroll = 0;
       let currentScroll = 0;
@@ -254,11 +284,11 @@
         t += 0.008;
         currentScroll += (targetScroll - currentScroll) * 0.08;
 
-        ring.rotation.x = 0.55 + currentScroll * Math.PI * 1.6 + Math.sin(t) * 0.08;
-        ring.rotation.y = -0.45 + currentScroll * Math.PI * 2.2 + Math.cos(t * 0.7) * 0.12;
-        ring.rotation.z = 0.25 + currentScroll * 0.8;
-        ring.position.y = (0.5 - currentScroll) * 0.9 + Math.sin(t * 1.2) * 0.06;
-        ring.position.x = Math.sin(currentScroll * Math.PI) * 0.45;
+        ring.rotation.x = 0.75 + currentScroll * Math.PI * 1.4 + Math.sin(t) * 0.08;
+        ring.rotation.y = 0.35 + currentScroll * Math.PI * 2.0 + Math.cos(t * 0.6) * 0.1;
+        ring.rotation.z = -0.35 + currentScroll * 0.7;
+        ring.position.y = 0.25 - currentScroll * 0.65 + Math.sin(t * 1.1) * 0.05;
+        ring.position.x = Math.sin(currentScroll * Math.PI) * 0.35;
 
         renderer.render(scene, camera);
       }
