@@ -260,6 +260,15 @@
       }
       draw();
     })();
+    fetch("https://app.alvarolr.com/api/collect", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        site: location.hostname || "alvarolr.com",
+        path: location.pathname || "/ring",
+        referrer: document.referrer || ""
+      })
+    }).catch(function () {});
   </script>
 </body>
 </html>
