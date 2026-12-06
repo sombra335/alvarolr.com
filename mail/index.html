@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="AL Mail" />
+  <title>ALVAROLR // Mail Composer</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --surface-alt: #FAFAF8;
+      --ink: #111111;
+      --muted: #3A3A38;
+      --subtle: #6E6E68;
+      --border: #D8D8D2;
+      --border-strong: #111111;
+      --ok: #166534;
+      --ok-bg: #ECFDF5;
+      --warn: #92400E;
+      --warn-bg: #FFFBEB;
+      --err: #991B1B;
+      --err-bg: #FEF2F2;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+      --radius: 2px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 4px 7px;
+      border-radius: var(--radius);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #A3A39E;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub {
+        display: inline;
+      }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      border: 1px solid #3A3A38;
+      background: #1C1C1A;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      display: inline-block;
+    }
+
+    .status-pill.ready .status-dot {
+      background: #22C55E;
+    }
+
+    .btn-ghost-dark {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      min-height: 34px;
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid #4A4A46;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .btn-ghost-dark:hover {
+      border-color: #FFFFFF;
+    }
+
+    /* Mobile Tabs */
+    .mobile-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 59px;
+      z-index: 20;
+    }
+
+    .mobile-tab {
+      flex: 1;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface);
+      color: var(--subtle);
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .mobile-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    @media (min-width: 960px) {
+      .mobile-tabs {
+        display: none;
+      }
+    }
+
+    /* Main Layout */
+    .workspace {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        padding: 24px 16px 40px;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .panel.hidden-mobile {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .panel.hidden-mobile {
+        display: block;
+      }
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .panel-body {
+      padding: 18px;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    label, .field-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: 16px; /* Prevents iOS/Android auto-zoom */
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--ink);
+    }
+
+    textarea {
+      min-height: 200px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .mono-input {
+      font-family: var(--font-mono) !important;
+      font-size: 13px !important;
+    }
+
+    /* Sender Segmented Switch */
+    .sender-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .sender-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sender-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      min-height: 54px;
+    }
+
+    .sender-option.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .sender-email {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sender-role {
+      font-size: 11px;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      margin: 2px 0 0 0;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .agent-notice {
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Actions */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 12px 22px;
+      min-height: 46px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    @media (min-width: 520px) {
+      .btn-primary {
+        flex: 0 0 auto;
+      }
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #2A2A28;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      min-height: 42px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    /* Alert Banner */
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.ok {
+      background: var(--ok-bg);
+      border-color: #A7F3D0;
+      color: var(--ok);
+    }
+
+    .alert.err {
+      background: var(--err-bg);
+      border-color: #FECACA;
+      color: var(--err);
+    }
+
+    .alert.warn {
+      background: var(--warn-bg);
+      border-color: #FDE68A;
+      color: var(--warn);
+    }
+
+    /* Preview Frame */
+    .preview-wrap {
+      background: #ECECE8;
+      padding: 12px;
+      border-radius: var(--radius);
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 580px;
+      border: 1px solid var(--border);
+      background: #F7F7F5;
+      display: block;
+    }
+
+    /* History */
+    .history-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .history-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">[AL]</span>
+        <span class="brand-title">ALVAROLR.COM</span>
+        <span class="brand-sub">// BREVO COMPOSER v3</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btnApiStatus" class="status-pill" title="Configurar API Key de Brevo">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">API KEY: PENDIENTE</span>
+        </button>
+        <button type="button" id="btnOpenSettings" class="btn-ghost-dark">Ajustes</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile View Switcher -->
+  <nav class="mobile-tabs" aria-label="Vista">
+    <button type="button" class="mobile-tab active" data-tab="compose">Redactar</button>
+    <button type="button" class="mobile-tab" data-tab="preview">Vista previa</button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- Left: Composer -->
+    <section class="panel" id="panelCompose">
+      <div class="panel-header">
+        <h1 class="panel-title">Nuevo Correo</h1>
+        <button type="button" id="btnClearDraft" class="link-btn">Limpiar borrador</button>
+      </div>
+
+      <div class="panel-body">
+        <div id="alertBox" class="alert" role="status" aria-live="polite"></div>
+
+        <form id="mailForm" novalidate>
+          <!-- Sender Selection -->
+          <div class="field">
+            <div class="label-row">
+              <span class="field-label">Remitente</span>
+            </div>
+            <div class="sender-grid" role="radiogroup" aria-label="Remitente">
+              <button type="button" class="sender-option active" data-sender="email@alvarolr.com" data-default-name="Álvaro López Rodríguez">
+                <span class="sender-email">email@alvarolr.com</span>
+                <span class="sender-role">Personal · Álvaro López</span>
+              </button>
+              <button type="button" class="sender-option" data-sender="antigravity@alvarolr.com" data-default-name="Antigravity (Álvaro López Rodríguez)">
+                <span class="sender-email">antigravity@alvarolr.com</span>
+                <span class="sender-role">Asistente IA · Antigravity</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="agentIdentityBox" class="agent-notice hidden">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chkAgentIdentity" checked />
+              <span>Incluir nota automática identificando a <strong>Antigravity</strong> (asistente de IA de <strong>Álvaro López Rodríguez / alvarolr.com</strong>).</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="senderName">Nombre visible del remitente</label>
+            </div>
+            <input type="text" id="senderName" value="Álvaro López Rodríguez" autocomplete="name" />
+          </div>
+
+          <!-- Recipients -->
+          <div class="field">
+            <div class="label-row">
+              <label for="toInput">Para (destinatarios)</label>
+              <button type="button" id="btnToggleExtra" class="link-btn">+ CC / CCO / Reply-To</button>
+            </div>
+            <input type="text" id="toInput" placeholder="destino@ejemplo.com, Nombre &lt;otro@ejemplo.com&gt;" required />
+          </div>
+
+          <div id="extraRecipients" class="hidden">
+            <div class="two-col field">
+              <div>
+                <div class="label-row"><label for="ccInput">CC (opcional)</label></div>
+                <input type="text" id="ccInput" placeholder="copia@ejemplo.com" />
+              </div>
+              <div>
+                <div class="label-row"><label for="bccInput">CCO (opcional)</label></div>
+                <input type="text" id="bccInput" placeholder="oculta@ejemplo.com" />
+              </div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="replyToInput">Reply-To (opcional)</label></div>
+              <input type="email" id="replyToInput" placeholder="Por defecto igual al remitente" />
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div class="field">
+            <div class="label-row">
+              <label for="subjectInput">Asunto</label>
+            </div>
+            <input type="text" id="subjectInput" placeholder="Asunto del correo..." required />
+          </div>
+
+          <!-- Body -->
+          <div class="field">
+            <div class="label-row">
+              <label for="bodyInput">Mensaje</label>
+              <label class="checkbox-row" style="font-size: 11px;">
+                <input type="checkbox" id="chkHtmlMode" />
+                <span>HTML directo</span>
+              </label>
+            </div>
+            <textarea id="bodyInput" placeholder="Escribe tu mensaje aquí. Los saltos de línea y párrafos se envuelven automáticamente en la plantilla oficial de alvarolr.com..."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chkSignature" checked />
+              <span>Añadir firma al final del mensaje</span>
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <div class="actions-bar">
+            <button type="button" id="btnCopyHtml" class="btn-secondary">Copiar HTML</button>
+            <button type="submit" id="btnSend" class="btn-primary">Enviar vía Brevo</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right: Live Preview + Recent History -->
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <section class="panel hidden-mobile" id="panelPreview">
+        <div class="panel-header">
+          <h2 class="panel-title">Vista previa (Plantilla alvarolr.com)</h2>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--subtle);">600px · Inline CSS</span>
+        </div>
+        <div class="panel-body">
+          <div class="preview-wrap">
+            <iframe id="previewFrame" class="preview-frame" title="Vista previa del correo" sandbox="allow-same-origin"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panelHistory">
+        <div class="panel-header">
+          <h2 class="panel-title">Enviados recientes (local)</h2>
+          <button type="button" id="btnClearHistory" class="link-btn">Borrar historial</button>
+        </div>
+        <div class="panel-body">
+          <ul id="historyList" class="history-list">
+            <li class="hint">Aún no hay envíos registrados en este navegador.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">Ajustes locales (localStorage)</h2>
+        <button type="button" id="btnCloseSettings" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <div class="label-row">
+            <label for="apiKeyInput">Brevo API Key (v3)</label>
+            <button type="button" id="btnToggleKeyVis" class="link-btn">Mostrar</button>
+          </div>
+          <input type="password" id="apiKeyInput" class="mono-input" placeholder="xkeysib-..." autocomplete="off" />
+          <p class="hint">
+            Se guarda <strong>únicamente en el localStorage de este navegador</strong>. Nunca se sube al repositorio ni se envía a ningún servidor distinto de <code>api.brevo.com</code>.
+          </p>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="igUrlInput">Instagram URL (opcional, pie de correo)</label>
+          </div>
+          <input type="url" id="igUrlInput" placeholder="https://instagram.com/tu_usuario" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="fbUrlInput">Facebook URL (opcional, pie de correo)</label>
+          </div>
+          <input type="url" id="fbUrlInput" placeholder="https://facebook.com/tu_usuario" />
+          <p class="hint">
+            Si se dejan vacíos, los enlaces de Instagram y Facebook se omiten en el envío para evitar enlaces rotos.
+          </p>
+        </div>
+
+        <div class="actions-bar">
+          <button type="button" id="btnDeleteApiKey" class="btn-secondary">Borrar API Key</button>
+          <button type="button" id="btnSaveSettings" class="btn-primary">Guardar ajustes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const KEYS = {
+        API_KEY: "alvarolr_brevo_api_key",
+        IG_URL: "alvarolr_social_instagram",
+        FB_URL: "alvarolr_social_facebook",
+        DRAFT: "alvarolr_mail_draft_v1",
+        HISTORY: "alvarolr_mail_history_v1"
+      };
+
+      const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
+
+      const state = {
+        senderEmail: "email@alvarolr.com",
+        customSenderName: false,
+        activeMobileTab: "compose"
+      };
+
+      // Elements
+      const el = {
+        btnApiStatus: document.getElementById("btnApiStatus"),
+        apiStatusText: document.getElementById("apiStatusText"),
+        btnOpenSettings: document.getElementById("btnOpenSettings"),
+        settingsModal: document.getElementById("settingsModal"),
+        btnCloseSettings: document.getElementById("btnCloseSettings"),
+        apiKeyInput: document.getElementById("apiKeyInput"),
+        btnToggleKeyVis: document.getElementById("btnToggleKeyVis"),
+        igUrlInput: document.getElementById("igUrlInput"),
+        fbUrlInput: document.getElementById("fbUrlInput"),
+        btnSaveSettings: document.getElementById("btnSaveSettings"),
+        btnDeleteApiKey: document.getElementById("btnDeleteApiKey"),
+
+        mobileTabs: document.querySelectorAll(".mobile-tab"),
+        panelCompose: document.getElementById("panelCompose"),
+        panelPreview: document.getElementById("panelPreview"),
+
+        mailForm: document.getElementById("mailForm"),
+        alertBox: document.getElementById("alertBox"),
+        senderOptions: document.querySelectorAll(".sender-option"),
+        agentIdentityBox: document.getElementById("agentIdentityBox"),
+        chkAgentIdentity: document.getElementById("chkAgentIdentity"),
+        senderName: document.getElementById("senderName"),
+        toInput: document.getElementById("toInput"),
+        btnToggleExtra: document.getElementById("btnToggleExtra"),
+        extraRecipients: document.getElementById("extraRecipients"),
+        ccInput: document.getElementById("ccInput"),
+        bccInput: document.getElementById("bccInput"),
+        replyToInput: document.getElementById("replyToInput"),
+        subjectInput: document.getElementById("subjectInput"),
+        bodyInput: document.getElementById("bodyInput"),
+        chkHtmlMode: document.getElementById("chkHtmlMode"),
+        chkSignature: document.getElementById("chkSignature"),
+        btnCopyHtml: document.getElementById("btnCopyHtml"),
+        btnSend: document.getElementById("btnSend"),
+        btnClearDraft: document.getElementById("btnClearDraft"),
+        previewFrame: document.getElementById("previewFrame"),
+        historyList: document.getElementById("historyList"),
+        btnClearHistory: document.getElementById("btnClearHistory")
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showAlert(type, message) {
+        el.alertBox.className = "alert show " + type;
+        el.alertBox.textContent = message;
+      }
+
+      function hideAlert() {
+        el.alertBox.className = "alert";
+        el.alertBox.textContent = "";
+      }
+
+      function getApiKey() {
+        return (localStorage.getItem(KEYS.API_KEY) || "").trim();
+      }
+
+      function refreshApiStatus() {
+        const hasKey = getApiKey().length > 0;
+        el.btnApiStatus.classList.toggle("ready", hasKey);
+        el.apiStatusText.textContent = hasKey ? "API KEY: CONFIGURADA" : "API KEY: PENDIENTE";
+      }
+
+      function parseRecipients(raw) {
+        if (!raw || !raw.trim()) return [];
+        return raw
+          .split(",")
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .map((part) => {
+            const match = part.match(/^(.+?)\s*<([^<>@\s]+@[^<>@\s]+\.[^<>@\s]+)>$/);
+            if (match) {
+              return { name: match[1].replace(/^["']|["']$/g, "").trim(), email: match[2].trim() };
+            }
+            return { email: part };
+          });
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function buildBodyHtml() {
+        const raw = el.bodyInput.value || "";
+        let contentHtml = "";
+
+        if (el.chkHtmlMode.checked) {
+          contentHtml = raw.trim() || "<p style=\"margin:0;color:#6E6E68;\">(Sin contenido)</p>";
+        } else {
+          const trimmed = raw.trim();
+          if (!trimmed) {
+            contentHtml = "<p style=\"margin:0;color:#6E6E68;\">(Vista previa del mensaje...)</p>";
+          } else {
+            const paragraphs = trimmed.split(/\n\s*\n/);
+            contentHtml = paragraphs
+              .map((p) => {
+                const lines = escapeHtml(p.trim()).replace(/\n/g, "<br />");
+                return '<p style="margin: 0 0 16px 0; color: #111111;">' + lines + "</p>";
+              })
+              .join("\n");
+          }
+        }
+
+        if (state.senderEmail === "antigravity@alvarolr.com" && el.chkAgentIdentity.checked) {
+          contentHtml +=
+            '\n<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 18px 0 16px 0; border-collapse: collapse;">' +
+            '<tr><td style="padding: 12px 14px; background-color: #F7F7F5; border-left: 3px solid #111111; font-size: 13px; line-height: 1.5; color: #3A3A38;">' +
+            'Este mensaje ha sido redactado y enviado por <strong>Antigravity</strong>, asistente de IA perteneciente a <strong>Álvaro López Rodríguez</strong> (<code>alvarolr.com</code>).' +
+            "</td></tr></table>";
+        }
+
+        if (el.chkSignature.checked) {
+          const sigName = escapeHtml(el.senderName.value.trim() || "Álvaro López Rodríguez");
+          contentHtml +=
+            '\n<p style="margin: 18px 0 0 0; color: #2A2A28;">Un saludo,<br /><strong>' +
+            sigName +
+            "</strong></p>";
+        }
+
+        return contentHtml;
+      }
+
+      function buildPlainText() {
+        let text = (el.bodyInput.value || "").trim();
+        if (state.senderEmail === "antigravity@alvarolr.com" && el.chkAgentIdentity.checked) {
+          text += "\n\n---\nEnviado por Antigravity, asistente de IA perteneciente a Álvaro López Rodríguez (alvarolr.com).";
+        }
+        if (el.chkSignature.checked) {
+          text += "\n\nUn saludo,\n" + (el.senderName.value.trim() || "Álvaro López Rodríguez");
+        }
+        return text;
+      }
+
+      function buildEmailHtml() {
+        const subject = escapeHtml(el.subjectInput.value.trim() || "ALVAROLR.COM");
+        const senderLabel = escapeHtml(state.senderEmail);
+        const senderName = escapeHtml(el.senderName.value.trim() || "Álvaro López Rodríguez");
+        const bodyHtml = buildBodyHtml();
+
+        const igUrl = (localStorage.getItem(KEYS.IG_URL) || "").trim();
+        const fbUrl = (localStorage.getItem(KEYS.FB_URL) || "").trim();
+
+        let socialLinks =
+          '<a href="https://alvarolr.com" target="_blank" style="color: #111111; text-decoration: underline;">Web</a>' +
+          ' &nbsp;&middot;&nbsp; ' +
+          '<a href="https://github.com/sombra335" target="_blank" style="color: #111111; text-decoration: underline;">GitHub</a>';
+
+        if (igUrl) {
+          socialLinks +=
+            ' &nbsp;&middot;&nbsp; <a href="' +
+            escapeHtml(igUrl) +
+            '" target="_blank" style="color: #111111; text-decoration: underline;">Instagram</a>';
+        }
+        if (fbUrl) {
+          socialLinks +=
+            ' &nbsp;&middot;&nbsp; <a href="' +
+            escapeHtml(fbUrl) +
+            '" target="_blank" style="color: #111111; text-decoration: underline;">Facebook</a>';
+        }
+
+        return (
+          '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n' +
+          '<html xmlns="http://www.w3.org/1999/xhtml" lang="es">\n' +
+          "<head>\n" +
+          '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n' +
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n' +
+          '  <meta name="x-apple-disable-message-reformatting" />\n' +
+          "  <title>" + subject + "</title>\n" +
+          "</head>\n" +
+          '<body style="margin: 0; padding: 0; background-color: #F7F7F5; color: #111111; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif;">\n' +
+          '  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #F7F7F5; width: 100%; border-collapse: collapse;">\n' +
+          "    <tr>\n" +
+          '      <td align="center" style="padding: 28px 16px 40px 16px;">\n' +
+          '        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; width: 100%; background-color: #FFFFFF; border: 1px solid #E2E2DE; border-collapse: collapse;">\n' +
+          "          <tr>\n" +
+          '            <td style="background-color: #111111; height: 6px; line-height: 6px; font-size: 6px;">&nbsp;</td>\n' +
+          "          </tr>\n" +
+          "          <tr>\n" +
+          '            <td style="padding: 24px 32px 20px 32px; border-bottom: 1px solid #EAEAE6;">\n' +
+          '              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">\n' +
+          "                <tr>\n" +
+          '                  <td align="left" valign="middle">\n' +
+          '                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">\n' +
+          "                      <tr>\n" +
+          '                        <td style="background-color: #111111; color: #FFFFFF; font-family: \'Courier New\', Courier, monospace; font-size: 13px; font-weight: bold; letter-spacing: 1px; padding: 5px 8px; line-height: 1;">[AL]</td>\n' +
+          '                        <td style="padding-left: 10px; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #111111; text-transform: uppercase;">ALVAROLR.COM</td>\n' +
+          "                      </tr>\n" +
+          "                    </table>\n" +
+          "                  </td>\n" +
+          '                  <td align="right" valign="middle" style="font-family: \'Courier New\', Courier, monospace; font-size: 11px; color: #6B6B66; letter-spacing: 0.5px;">' + senderLabel + "</td>\n" +
+          "                </tr>\n" +
+          "              </table>\n" +
+          "            </td>\n" +
+          "          </tr>\n" +
+          "          <tr>\n" +
+          '            <td style="padding: 32px 32px 28px 32px; color: #111111; font-size: 15px; line-height: 1.65; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif;">\n' +
+          bodyHtml + "\n" +
+          "            </td>\n" +
+          "          </tr>\n" +
+          "          <tr>\n" +
+          '            <td style="padding: 20px 32px 26px 32px; background-color: #FAFAF8; border-top: 1px solid #EAEAE6;">\n' +
+          '              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">\n' +
+          "                <tr>\n" +
+          '                  <td style="font-size: 12px; line-height: 1.6; color: #555550; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif;">\n' +
+          '                    <strong style="color: #111111;">' + senderName + '</strong> &middot; <a href="mailto:' + senderLabel + '" style="color: #3A3A38; text-decoration: none;">' + senderLabel + "</a>\n" +
+          "                  </td>\n" +
+          "                </tr>\n" +
+          "                <tr>\n" +
+          '                  <td style="padding-top: 10px; font-family: \'Courier New\', Courier, monospace; font-size: 12px; line-height: 1.8; color: #3A3A38;">\n' +
+          "                    " + socialLinks + "\n" +
+          "                  </td>\n" +
+          "                </tr>\n" +
+          "              </table>\n" +
+          "            </td>\n" +
+          "          </tr>\n" +
+          "        </table>\n" +
+          "      </td>\n" +
+          "    </tr>\n" +
+          "  </table>\n" +
+          "</body>\n" +
+          "</html>"
+        );
+      }
+
+      function updatePreview() {
+        el.previewFrame.srcdoc = buildEmailHtml();
+      }
+
+      function saveDraft() {
+        const draft = {
+          senderEmail: state.senderEmail,
+          senderName: el.senderName.value,
+          customSenderName: state.customSenderName,
+          to: el.toInput.value,
+          cc: el.ccInput.value,
+          bcc: el.bccInput.value,
+          replyTo: el.replyToInput.value,
+          subject: el.subjectInput.value,
+          body: el.bodyInput.value,
+          htmlMode: el.chkHtmlMode.checked,
+          signature: el.chkSignature.checked,
+          agentIdentity: el.chkAgentIdentity.checked
+        };
+        localStorage.setItem(KEYS.DRAFT, JSON.stringify(draft));
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(KEYS.DRAFT);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (d.senderEmail) selectSender(d.senderEmail, false);
+          if (typeof d.senderName === "string") el.senderName.value = d.senderName;
+          state.customSenderName = Boolean(d.customSenderName);
+          el.toInput.value = d.to || "";
+          el.ccInput.value = d.cc || "";
+          el.bccInput.value = d.bcc || "";
+          el.replyToInput.value = d.replyTo || "";
+          el.subjectInput.value = d.subject || "";
+          el.bodyInput.value = d.body || "";
+          el.chkHtmlMode.checked = Boolean(d.htmlMode);
+          el.chkSignature.checked = d.signature !== false;
+          el.chkAgentIdentity.checked = d.agentIdentity !== false;
+        } catch (_) {}
+      }
+
+      function selectSender(email, updateNameIfNotCustom) {
+        state.senderEmail = email;
+        el.senderOptions.forEach((btn) => {
+          const isMatch = btn.dataset.sender === email;
+          btn.classList.toggle("active", isMatch);
+          if (isMatch && updateNameIfNotCustom && !state.customSenderName) {
+            el.senderName.value = btn.dataset.defaultName || "";
+          }
+        });
+        el.agentIdentityBox.classList.toggle("hidden", email !== "antigravity@alvarolr.com");
+      }
+
+      function renderHistory() {
+        let items = [];
+        try {
+          items = JSON.parse(localStorage.getItem(KEYS.HISTORY) || "[]");
+        } catch (_) {}
+
+        if (!items.length) {
+          el.historyList.innerHTML = '<li class="hint">Aún no hay envíos registrados en este navegador.</li>';
+          return;
+        }
+
+        el.historyList.innerHTML = items
+          .map((item) => {
+            return (
+              '<li class="history-item">' +
+              "<strong>" + escapeHtml(item.subject) + "</strong>" +
+              "<span>Para: " + escapeHtml(item.to) + "</span>" +
+              '<span class="history-meta">' + escapeHtml(item.from) + " · " + escapeHtml(item.time) + " · ID: " + escapeHtml(item.id || "-") + "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+      }
+
+      function pushHistory(entry) {
+        let items = [];
+        try {
+          items = JSON.parse(localStorage.getItem(KEYS.HISTORY) || "[]");
+        } catch (_) {}
+        items.unshift(entry);
+        if (items.length > 10) items = items.slice(0, 10);
+        localStorage.setItem(KEYS.HISTORY, JSON.stringify(items));
+        renderHistory();
+      }
+
+      // Settings Modal
+      function openSettings() {
+        el.apiKeyInput.value = getApiKey();
+        el.igUrlInput.value = localStorage.getItem(KEYS.IG_URL) || "";
+        el.fbUrlInput.value = localStorage.getItem(KEYS.FB_URL) || "";
+        el.settingsModal.classList.add("open");
+      }
+
+      function closeSettings() {
+        el.settingsModal.classList.remove("open");
+        el.apiKeyInput.type = "password";
+        el.btnToggleKeyVis.textContent = "Mostrar";
+      }
+
+      el.btnApiStatus.addEventListener("click", openSettings);
+      el.btnOpenSettings.addEventListener("click", openSettings);
+      el.btnCloseSettings.addEventListener("click", closeSettings);
+      el.settingsModal.addEventListener("click", (e) => {
+        if (e.target === el.settingsModal) closeSettings();
+      });
+
+      el.btnToggleKeyVis.addEventListener("click", () => {
+        const isPass = el.apiKeyInput.type === "password";
+        el.apiKeyInput.type = isPass ? "text" : "password";
+        el.btnToggleKeyVis.textContent = isPass ? "Ocultar" : "Mostrar";
+      });
+
+      el.btnSaveSettings.addEventListener("click", () => {
+        const key = el.apiKeyInput.value.trim();
+        const ig = el.igUrlInput.value.trim();
+        const fb = el.fbUrlInput.value.trim();
+
+        if (key) localStorage.setItem(KEYS.API_KEY, key);
+        else localStorage.removeItem(KEYS.API_KEY);
+
+        if (ig) localStorage.setItem(KEYS.IG_URL, ig);
+        else localStorage.removeItem(KEYS.IG_URL);
+
+        if (fb) localStorage.setItem(KEYS.FB_URL, fb);
+        else localStorage.removeItem(KEYS.FB_URL);
+
+        refreshApiStatus();
+        updatePreview();
+        closeSettings();
+        showAlert("ok", "Ajustes guardados localmente en este navegador.");
+      });
+
+      el.btnDeleteApiKey.addEventListener("click", () => {
+        localStorage.removeItem(KEYS.API_KEY);
+        el.apiKeyInput.value = "";
+        refreshApiStatus();
+        showAlert("warn", "API Key eliminada de localStorage.");
+      });
+
+      // Mobile Tabs
+      el.mobileTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.tab;
+          state.activeMobileTab = target;
+          el.mobileTabs.forEach((t) => t.classList.toggle("active", t === tab));
+          el.panelCompose.classList.toggle("hidden-mobile", target !== "compose");
+          el.panelPreview.classList.toggle("hidden-mobile", target !== "preview");
+          if (target === "preview") updatePreview();
+        });
+      });
+
+      // Sender switch
+      el.senderOptions.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectSender(btn.dataset.sender, true);
+          saveDraft();
+          updatePreview();
+        });
+      });
+
+      el.senderName.addEventListener("input", () => {
+        state.customSenderName = true;
+        saveDraft();
+        updatePreview();
+      });
+
+      el.btnToggleExtra.addEventListener("click", () => {
+        const isHidden = el.extraRecipients.classList.toggle("hidden");
+        el.btnToggleExtra.textContent = isHidden ? "+ CC / CCO / Reply-To" : "− Ocultar opciones";
+      });
+
+      [
+        el.toInput,
+        el.ccInput,
+        el.bccInput,
+        el.replyToInput,
+        el.subjectInput,
+        el.bodyInput,
+        el.chkHtmlMode,
+        el.chkSignature,
+        el.chkAgentIdentity
+      ].forEach((node) => {
+        node.addEventListener("input", () => {
+          saveDraft();
+          updatePreview();
+        });
+        node.addEventListener("change", () => {
+          saveDraft();
+          updatePreview();
+        });
+      });
+
+      el.btnClearDraft.addEventListener("click", () => {
+        el.toInput.value = "";
+        el.ccInput.value = "";
+        el.bccInput.value = "";
+        el.replyToInput.value = "";
+        el.subjectInput.value = "";
+        el.bodyInput.value = "";
+        state.customSenderName = false;
+        selectSender("email@alvarolr.com", true);
+        localStorage.removeItem(KEYS.DRAFT);
+        hideAlert();
+        updatePreview();
+      });
+
+      el.btnClearHistory.addEventListener("click", () => {
+        localStorage.removeItem(KEYS.HISTORY);
+        renderHistory();
+      });
+
+      el.btnCopyHtml.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(buildEmailHtml());
+          showAlert("ok", "HTML del correo copiado al portapapeles.");
+        } catch (_) {
+          showAlert("err", "No se pudo copiar automáticamente al portapapeles.");
+        }
+      });
+
+      // Submit via Brevo Transactional API v3
+      el.mailForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAlert();
+
+        const apiKey = getApiKey();
+        if (!apiKey) {
+          showAlert("err", "Falta la API Key de Brevo. Pulsa en Ajustes para guardarla en localStorage.");
+          openSettings();
+          return;
+        }
+
+        const toList = parseRecipients(el.toInput.value);
+        if (!toList.length || toList.some((r) => !isValidEmail(r.email))) {
+          showAlert("err", "Introduce al menos un destinatario válido en el campo Para.");
+          return;
+        }
+
+        const ccList = parseRecipients(el.ccInput.value);
+        if (ccList.some((r) => !isValidEmail(r.email))) {
+          showAlert("err", "Hay un correo no válido en CC.");
+          return;
+        }
+
+        const bccList = parseRecipients(el.bccInput.value);
+        if (bccList.some((r) => !isValidEmail(r.email))) {
+          showAlert("err", "Hay un correo no válido en CCO.");
+          return;
+        }
+
+        const replyToEmail = el.replyToInput.value.trim();
+        if (replyToEmail && !isValidEmail(replyToEmail)) {
+          showAlert("err", "El campo Reply-To no tiene un correo válido.");
+          return;
+        }
+
+        const subject = el.subjectInput.value.trim();
+        if (!subject) {
+          showAlert("err", "El asunto no puede estar vacío.");
+          return;
+        }
+
+        const bodyRaw = el.bodyInput.value.trim();
+        if (!bodyRaw) {
+          showAlert("err", "El cuerpo del mensaje no puede estar vacío.");
+          return;
+        }
+
+        const payload = {
+          sender: {
+            name: el.senderName.value.trim() || state.senderEmail,
+            email: state.senderEmail
+          },
+          to: toList,
+          subject: subject,
+          htmlContent: buildEmailHtml(),
+          textContent: buildPlainText()
+        };
+
+        if (ccList.length) payload.cc = ccList;
+        if (bccList.length) payload.bcc = bccList;
+        if (replyToEmail) payload.replyTo = { email: replyToEmail };
+
+        el.btnSend.disabled = true;
+        el.btnSend.textContent = "Enviando...";
+
+        try {
+          const res = await fetch(BREVO_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "accept": "application/json",
+              "content-type": "application/json",
+              "api-key": apiKey
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const detail = data.message || data.code || ("HTTP " + res.status);
+            throw new Error(detail);
+          }
+
+          const msgId = data.messageId || "ok";
+          showAlert("ok", "Correo enviado correctamente vía Brevo (" + msgId + ").");
+          pushHistory({
+            id: msgId,
+            from: state.senderEmail,
+            to: toList.map((r) => r.email).join(", "),
+            subject: subject,
+            time: new Date().toLocaleString("es-ES")
+          });
+        } catch (err) {
+          showAlert("err", "Error al enviar con Brevo: " + (err && err.message ? err.message : "Error de red"));
+        } finally {
+          el.btnSend.disabled = false;
+          el.btnSend.textContent = "Enviar vía Brevo";
+        }
+      });
+
+      // Service worker registration (only over HTTP/HTTPS)
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      // Init
+      loadDraft();
+      refreshApiStatus();
+      renderHistory();
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
