@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="googlebot" content="noindex, nofollow, noarchive" />
-  <title>[AL] // Álvaro López — NFC Ring</title>
+  <title>[AL] // Álvaro López — NFC</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,12 +14,12 @@
   <style>
     :root {
       --paper: #F7F7F5;
-      --surface: rgba(255, 255, 255, 0.78);
+      --surface: rgba(255, 255, 255, 0.88);
       --ink: #111111;
       --muted: #3A3A38;
       --subtle: #6E6E68;
       --border: #D4D4CE;
-      --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       --mono: 'JetBrains Mono', 'Courier New', monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -28,30 +28,23 @@
       background: var(--paper); color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
-      min-height: 165vh;
+      min-height: 100vh;
     }
-    .grid-bg {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(17,17,17,0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17,17,17,0.035) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
-    #ringCanvas {
+    #bgCanvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 1; pointer-events: none;
+      z-index: 0; pointer-events: none;
     }
     .wrap {
-      position: relative; z-index: 2;
+      position: relative; z-index: 1;
       max-width: 440px; margin: 0 auto;
-      padding: 24px 16px 96px 16px;
+      padding: 28px 16px 48px 16px;
       display: flex; flex-direction: column; gap: 14px;
     }
     .card {
       position: relative;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       padding: 22px 20px;
     }
@@ -74,25 +67,15 @@
       font-family: var(--mono); font-size: 10px; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.08em;
       color: var(--muted); border: 1px solid var(--border); padding: 4px 8px;
-      background: rgba(255,255,255,0.9);
+      background: #FFFFFF;
     }
     h1 {
       margin: 0 0 8px 0; font-size: 27px; line-height: 1.08;
       letter-spacing: -0.02em; text-transform: uppercase;
     }
     .bio {
-      margin: 0; font-family: 'Inter', sans-serif; font-size: 14px;
+      margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px;
       line-height: 1.55; color: var(--muted);
-    }
-    .ring-spacer {
-      height: 150px;
-      display: flex; align-items: flex-end; justify-content: center;
-      pointer-events: none;
-    }
-    .scroll-hint {
-      font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--subtle);
-      background: rgba(247,247,245,0.85); padding: 4px 10px; border: 1px solid var(--border);
     }
     .links-stack { display: flex; flex-direction: column; gap: 10px; }
     .link-card {
@@ -100,8 +83,8 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       text-decoration: none; color: var(--ink);
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--ink);
       padding: 16px 18px;
       transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
@@ -124,8 +107,7 @@
   </style>
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <canvas id="ringCanvas" aria-hidden="true"></canvas>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
   <main class="wrap">
     <section class="card">
@@ -133,7 +115,7 @@
       <span class="corner bl"></span><span class="corner br"></span>
       <div class="header-row">
         <span class="badge">[AL]</span>
-        <span class="nfc-pill">NFC // RING NODE</span>
+        <span class="nfc-pill">NFC // NODE</span>
       </div>
       <h1>Álvaro López<br />Rodríguez</h1>
       <p class="bio">
@@ -141,10 +123,6 @@
         Has escaneado mi anillo NFC personal.
       </p>
     </section>
-
-    <div class="ring-spacer">
-      <span class="scroll-hint">&darr; Desliza para rotar el anillo 3D</span>
-    </div>
 
     <nav class="links-stack" aria-label="Redes y contacto">
       <a class="link-card" href="https://www.instagram.com/alvaro.llpzzz/" target="_blank" rel="noopener noreferrer">
@@ -183,116 +161,104 @@
     <section class="card spec-card">
       <span class="corner tl"></span><span class="corner tr"></span>
       <span class="corner bl"></span><span class="corner br"></span>
-      <strong>DISPOSITIVO //</strong> ANILLO CERÁMICO NFC 13.56 MHz<br />
-      <strong>SISTEMA //</strong> ALVAROLR.COM · MADRID
+      <strong>SISTEMA //</strong> ALVAROLR.COM · MADRID<br />
+      <strong>INTERFAZ //</strong> NFC 13.56 MHz
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script>
     (function () {
-      const canvas = document.getElementById("ringCanvas");
-      if (!window.THREE || !canvas) return;
+      const canvas = document.getElementById("bgCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1;
+      const nodes = [];
+      const COUNT = 26;
 
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.25;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 0, 5.6);
-
-      // Procedural studio softbox environment map for glossy black ceramic reflections
-      const envCanvas = document.createElement("canvas");
-      envCanvas.width = 512; envCanvas.height = 256;
-      const ectx = envCanvas.getContext("2d");
-      const bgGrad = ectx.createLinearGradient(0, 0, 0, 256);
-      bgGrad.addColorStop(0, "#1c1c1e");
-      bgGrad.addColorStop(0.5, "#08080a");
-      bgGrad.addColorStop(1, "#18181a");
-      ectx.fillStyle = bgGrad;
-      ectx.fillRect(0, 0, 512, 256);
-      // Crisp studio light strips
-      ectx.fillStyle = "#ffffff";
-      ectx.fillRect(40, 22, 160, 24);
-      ectx.fillRect(300, 48, 170, 18);
-      ectx.fillStyle = "rgba(255,255,255,0.75)";
-      ectx.fillRect(90, 190, 220, 14);
-      ectx.fillRect(380, 130, 80, 50);
-
-      const envTex = new THREE.CanvasTexture(envCanvas);
-      envTex.mapping = THREE.EquirectangularReflectionMapping;
-      envTex.colorSpace = THREE.SRGBColorSpace;
-      scene.environment = envTex;
-
-      // Realistic comfort-fit ceramic band profile using LatheGeometry
-      const pts = [];
-      const R = 1.28; // inner radius
-      const W = 0.72; // band width
-      const T = 0.24; // thickness
-      const steps = 28;
-      for (let i = 0; i <= steps; i++) {
-        const a = (i / steps) * Math.PI * 2;
-        const r = R + T * 0.5 + Math.cos(a) * (T * 0.5);
-        const y = Math.sin(a) * (W * 0.5);
-        pts.push(new THREE.Vector2(r, y));
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      const geo = new THREE.LatheGeometry(pts, 128);
-      geo.computeVertexNormals();
+      window.addEventListener("resize", resize);
+      resize();
 
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: 0x09090b,
-        metalness: 0.92,
-        roughness: 0.08,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-        envMapIntensity: 2.2
-      });
-
-      const ring = new THREE.Mesh(geo, mat);
-      ring.rotation.set(0.75, 0.35, -0.35);
-      scene.add(ring);
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
-      keyLight.position.set(4, 5, 6);
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0xffffff, 1.8);
-      rimLight.position.set(-5, -3, 3);
-      scene.add(rimLight);
-
-      let targetScroll = 0;
-      let currentScroll = 0;
-      function updateScroll() {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        targetScroll = window.scrollY / maxScroll;
+      for (let i = 0; i < COUNT; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 1.5 + Math.random() * 1.5
+        });
       }
-      window.addEventListener("scroll", updateScroll, { passive: true });
-      updateScroll();
-
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
 
       let t = 0;
-      function animate() {
-        requestAnimationFrame(animate);
-        t += 0.008;
-        currentScroll += (targetScroll - currentScroll) * 0.08;
+      function draw() {
+        requestAnimationFrame(draw);
+        t += 0.012;
+        ctx.clearRect(0, 0, w, h);
 
-        ring.rotation.x = 0.75 + currentScroll * Math.PI * 1.4 + Math.sin(t) * 0.08;
-        ring.rotation.y = 0.35 + currentScroll * Math.PI * 2.0 + Math.cos(t * 0.6) * 0.1;
-        ring.rotation.z = -0.35 + currentScroll * 0.7;
-        ring.position.y = 0.25 - currentScroll * 0.65 + Math.sin(t * 1.1) * 0.05;
-        ring.position.x = Math.sin(currentScroll * Math.PI) * 0.35;
+        // Subtle technical grid
+        const step = 40;
+        const scrollOff = (window.scrollY || 0) * 0.25;
+        ctx.strokeStyle = "rgba(17, 17, 17, 0.045)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x < w; x += step) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+        }
+        for (let y = -(scrollOff % step); y < h; y += step) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+        }
+        ctx.stroke();
 
-        renderer.render(scene, camera);
+        // Concentric NFC wave pulses
+        const cx = w * 0.5;
+        const cy = h * 0.38 - (window.scrollY || 0) * 0.15;
+        for (let k = 0; k < 3; k++) {
+          const prog = ((t * 0.25 + k / 3) % 1);
+          const rad = 40 + prog * Math.max(w, h) * 0.55;
+          ctx.strokeStyle = "rgba(17, 17, 17," + ((1 - prog) * 0.08).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Drifting telemetry nodes & links
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.strokeStyle = "rgba(17, 17, 17," + ((1 - dist / 130) * 0.12).toFixed(3) + ")";
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = "rgba(17, 17, 17, 0.28)";
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
-      animate();
+      draw();
     })();
   </script>
 </body>
