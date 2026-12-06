@@ -12,7 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./blueprint.css?v=20261205" />
+  <link rel="stylesheet" href="./blueprint.css?v=20261206" />
 </head>
 <body>
   <!-- Fixed Technical Navigation -->
@@ -54,7 +54,7 @@
           </h1>
 
           <p class="hero-sub">
-            DESARROLLO, HARDWARE DIY Y PROYECTOS PERSONALES EN LA WEB.
+            HARDWARE DIY (KICAD · RP2040 · CAD), DESARROLLO WEB Y AUTOMATIZACIÓN CON PYTHON.
           </p>
 
           <div class="hero-actions">
@@ -112,37 +112,31 @@
         <div class="bento-grid">
           <article class="bento-cell">
             <div class="cell-label accent-dark">01 // HARDWARE &amp; DIY</div>
-            <h3>Electrónica y periféricos propios</h3>
+            <h3>Alvaro's Macropad (After Effects)</h3>
             <p>
-              Diseño y montaje de hardware a medida, desde macropads programables hasta proyectos de instrumentación DIY.
+              Macropad personalizado de 4 teclas para atajos de Adobe After Effects con microcontrolador Seeed XIAO RP2040, PCB propia en KiCad, carcasa impresa en 3D (.STEP) y firmware KMK en Python.
             </p>
             <div class="mockup-box">
               <div class="mockup-row">
                 <span class="chip">REPO</span>
                 <a href="https://github.com/sombra335/Alvaro-s-macropad" target="_blank" rel="noopener noreferrer">sombra335/Alvaro-s-macropad</a>
               </div>
-              <div class="mockup-row">
-                <span class="chip">REPO</span>
-                <a href="https://github.com/sombra335/gaita-diy" target="_blank" rel="noopener noreferrer">sombra335/gaita-diy</a>
-              </div>
+              <div class="kv-row"><span>STACK</span><span>KiCad · CAD (.STEP) · KMK (Python)</span></div>
             </div>
           </article>
 
           <article class="bento-cell">
-            <div class="cell-label accent-mid">02 // SOFTWARE &amp; UTILIDADES</div>
-            <h3>Herramientas y código abierto</h3>
+            <div class="cell-label accent-mid">02 // WEB &amp; ASOCIACIÓN</div>
+            <h3>Los Carucheros de Sesnández</h3>
             <p>
-              Aplicaciones y utilidades orientadas a productividad, automatización y control en escritorio.
+              Repositorio y página web oficial de la asociación Los Carucheros de Sesnández: archivo de salidas, noticias y galería con scripts en Python para generación de contenido.
             </p>
             <div class="mockup-box">
               <div class="mockup-row">
-                <span class="chip">REPO</span>
-                <a href="https://github.com/sombra335/Los-Carucheros" target="_blank" rel="noopener noreferrer">sombra335/Los-Carucheros</a>
-              </div>
-              <div class="mockup-row">
                 <span class="chip">ORG</span>
-                <a href="https://github.com/Droid-Deck/DroidDeck" target="_blank" rel="noopener noreferrer">Droid-Deck/DroidDeck</a>
+                <a href="https://github.com/Carucheros/Los-Carucheros" target="_blank" rel="noopener noreferrer">Carucheros/Los-Carucheros</a>
               </div>
+              <div class="kv-row"><span>STACK</span><span>HTML · CSS · Python (noticia.py / salidas.py)</span></div>
             </div>
           </article>
 
@@ -150,12 +144,15 @@
             <div class="cell-label accent-dark">03 // INFRAESTRUCTURA WEB</div>
             <h3>Dominio propio y correo</h3>
             <p>
-              Sitio estático servido con HTTPS desde GitHub Pages y enrutamiento de correo gestionado en Cloudflare.
+              Sitio estático servido con HTTPS desde GitHub Pages (sombra335/alvarolr.com), DNS y enrutamiento de correo gestionado en Cloudflare hacia email@alvarolr.com.
             </p>
             <div class="mockup-box mono-code">
-              <div>$ dig +short alvarolr.com A</div>
-              <div class="muted">185.199.108.153 // GitHub Pages</div>
-              <div>$ mx alvarolr.com -&gt; Cloudflare Routing</div>
+              <div class="mockup-row">
+                <span class="chip">REPO</span>
+                <a href="https://github.com/sombra335/alvarolr.com" target="_blank" rel="noopener noreferrer">sombra335/alvarolr.com</a>
+              </div>
+              <div class="muted">$ dns alvarolr.com -&gt; GitHub Pages (HTTPS)</div>
+              <div class="muted">$ mx alvarolr.com -&gt; Cloudflare Email Routing</div>
             </div>
           </article>
 
@@ -163,10 +160,11 @@
             <div class="cell-label accent-mid">04 // PERFIL TÉCNICO</div>
             <h3>Minimalismo funcional</h3>
             <p>
-              Interfaces limpias, carga instantánea sin dependencias pesadas y control directo sobre cada herramienta.
+              Interfaces limpias sin dependencias pesadas, control directo sobre el hardware y herramientas prácticas mantenidas en GitHub.
             </p>
             <div class="mockup-box">
               <div class="kv-row"><span>HANDLE</span><span>@sombra335</span></div>
+              <div class="kv-row"><span>ORG</span><span>@Carucheros</span></div>
               <div class="kv-row"><span>EMAIL</span><span>email@alvarolr.com</span></div>
               <div class="kv-row"><span>WEB</span><span>https://alvarolr.com</span></div>
             </div>
@@ -188,11 +186,33 @@
             <span class="mono-label">04 // CONTACTO DIRECTO</span>
             <h2>Enviar un mensaje</h2>
             <p class="cta-desc">
-              Escríbeme directamente a <strong>email@alvarolr.com</strong> o prepara tu correo desde aquí.
+              Envíame un mensaje directo desde este formulario o escribe a <strong>email@alvarolr.com</strong>.
             </p>
           </div>
 
-          <form id="contact-form" class="tech-form">
+          <form
+            id="contact-form"
+            class="tech-form"
+            action="https://formsubmit.co/email@alvarolr.com"
+            method="POST"
+          >
+            <input type="hidden" name="_subject" value="Nuevo mensaje desde alvarolr.com" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="name">NOMBRE</label>
+                <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+              </div>
+
+              <div class="field">
+                <label for="email">EMAIL</label>
+                <input id="email" name="email" type="email" placeholder="tu@correo.com" required />
+              </div>
+            </div>
+
             <div class="field">
               <label for="subject">ASUNTO</label>
               <input id="subject" name="subject" type="text" placeholder="Ej. Consulta / Proyecto" required />
@@ -204,8 +224,9 @@
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-solid">ABRIR EN CLIENTE DE CORREO</button>
+              <button type="submit" class="btn btn-solid">ENVIAR MENSAJE</button>
               <button type="button" id="copy-email" class="btn btn-ghost">COPIAR EMAIL@ALVAROLR.COM</button>
+              <a class="btn btn-ghost" href="mailto:email@alvarolr.com">ABRIR EN CLIENTE</a>
             </div>
           </form>
         </div>
@@ -225,13 +246,6 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-
-    document.getElementById("contact-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var subject = encodeURIComponent(document.getElementById("subject").value.trim());
-      var body = encodeURIComponent(document.getElementById("message").value.trim());
-      window.location.href = "mailto:email@alvarolr.com?subject=" + subject + "&body=" + body;
-    });
 
     var copyBtn = document.getElementById("copy-email");
     copyBtn.addEventListener("click", function () {

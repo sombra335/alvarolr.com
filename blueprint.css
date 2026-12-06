@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
-  --paper: #ffffff;
-  --surface: #fafafa;
-  --ink: #0a0a0a;
-  --muted: #525252;
-  --hairline: rgba(10, 10, 10, 0.16);
-  --hairline-strong: rgba(10, 10, 10, 0.3);
+  --paper: #F7F7F5;
+  --surface: #FFFFFF;
+  --ink: #111111;
+  --muted: #3A3A38;
+  --hairline: rgba(17, 17, 17, 0.16);
+  --hairline-strong: rgba(17, 17, 17, 0.32);
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -455,6 +455,12 @@ body {
   gap: 1.25rem;
 }
 
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -536,6 +542,10 @@ body {
   }
 
   .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row-2 {
     grid-template-columns: 1fr;
   }
 
