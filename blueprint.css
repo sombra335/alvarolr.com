@@ -1,14 +1,88 @@
 :root {
-  color-scheme: light;
-  --paper: #F7F7F5;
-  --surface: #FFFFFF;
-  --ink: #111111;
-  --muted: #3A3A38;
-  --hairline: rgba(17, 17, 17, 0.16);
-  --hairline-strong: rgba(17, 17, 17, 0.32);
+  color-scheme: light dark;
+  --paper-light: #F7F7F5;
+  --paper-dark: #0B0B0D;
+  --surface-light: #FFFFFF;
+  --surface-dark: #121215;
+  --ink-light: #111111;
+  --ink-dark: #EAEAE6;
+  --muted-light: #3A3A38;
+  --muted-dark: #A6A6A0;
+  --hairline-light: rgba(17, 17, 17, 0.16);
+  --hairline-dark: rgba(234, 234, 230, 0.16);
+  --hairline-strong-light: rgba(17, 17, 17, 0.32);
+  --hairline-strong-dark: rgba(234, 234, 230, 0.34);
+  --topbar-bg-light: rgba(255, 255, 255, 0.96);
+  --topbar-bg-dark: rgba(13, 13, 16, 0.94);
+  --scrollbar-thumb-light: #6E6E68;
+  --scrollbar-thumb-dark: #757570;
+  --scrollbar-track-light: #F0F0EC;
+  --scrollbar-track-dark: #151519;
+
+  --paper: var(--paper-light);
+  --surface: var(--surface-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --hairline: var(--hairline-light);
+  --hairline-strong: var(--hairline-strong-light);
+  --topbar-bg: var(--topbar-bg-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --scrollbar-track: var(--scrollbar-track-light);
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: var(--paper-dark);
+    --surface: var(--surface-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --hairline: var(--hairline-dark);
+    --hairline-strong: var(--hairline-strong-dark);
+    --topbar-bg: var(--topbar-bg-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --paper: light-dark(var(--paper-light), var(--paper-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --hairline: light-dark(var(--hairline-light), var(--hairline-dark));
+    --hairline-strong: light-dark(var(--hairline-strong-light), var(--hairline-strong-dark));
+    --topbar-bg: light-dark(var(--topbar-bg-light), var(--topbar-bg-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 * {
@@ -17,9 +91,22 @@
   padding: 0;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 html {
-  scroll-behavior: smooth;
-  background-color: #ffffff;
+  background-color: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -30,6 +117,12 @@ body {
   background-repeat: repeat;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' fill='%230B0B0D'/%3E%3Crect x='0' y='0' width='160' height='120' fill='%230B0B0D' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3Crect x='160' y='0' width='160' height='80' fill='%23101014' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3Crect x='160' y='80' width='80' height='160' fill='%230B0B0D' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3Crect x='240' y='80' width='80' height='120' fill='%230B0B0D' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3Crect x='0' y='120' width='80' height='200' fill='%23101014' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3Crect x='80' y='120' width='80' height='120' fill='%230B0B0D' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3Crect x='240' y='200' width='80' height='120' fill='%23101014' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3Crect x='80' y='240' width='160' height='80' fill='%230B0B0D' stroke='%23EAEAE6' stroke-opacity='0.09' stroke-width='0.5'/%3E%3C/svg%3E");
+  }
 }
 
 .container {
@@ -44,7 +137,7 @@ body {
   left: 0;
   right: 0;
   height: 60px;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--topbar-bg);
   backdrop-filter: blur(4px);
   border-bottom: 1px solid var(--hairline);
   z-index: 50;
@@ -139,8 +232,7 @@ body {
 }
 
 .btn-solid:hover {
-  background: #262626;
-  border-color: #262626;
+  opacity: 0.86;
 }
 
 .btn-ghost {
@@ -200,7 +292,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  border: 1px solid rgba(10, 10, 10, 0.25);
+  border: 1px solid var(--hairline-strong);
   background: var(--paper);
   padding: 4px 12px;
   font-family: var(--font-mono);
@@ -263,7 +355,12 @@ body {
 
 .orbit-group {
   transform-origin: 200px 200px;
-  animation: orbitSpin 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-group {
+    animation: orbitSpin 20s linear infinite;
+  }
 }
 
 @keyframes orbitSpin {
@@ -390,12 +487,14 @@ body {
 
 .mockup-row a {
   color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--hairline-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .mockup-row a:hover {
-  border-bottom-color: var(--ink);
+  text-decoration-color: var(--ink);
 }
 
 .chip {
@@ -485,8 +584,12 @@ body {
   font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--ink);
-  outline: none;
   transition: border-color 0.15s ease-out;
+}
+
+.field input:focus:not(:focus-visible),
+.field textarea:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .field input:focus,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="googlebot" content="noindex, nofollow, noarchive" />
   <title>Álvaro López Rodríguez — alvarolr.com</title>
@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./blueprint.css?v=20261206" />
+  <link rel="stylesheet" href="./blueprint.css?v=20261207" />
 </head>
 <body>
   <!-- Fixed Technical Navigation -->
@@ -75,24 +75,24 @@
             <span class="corner br"></span>
 
             <svg class="topology-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="200" cy="200" r="175" fill="none" stroke="#0A0A0A" stroke-opacity="0.16" stroke-width="1" />
-              <circle cx="200" cy="200" r="140" fill="none" stroke="#0A0A0A" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 6" />
-              <circle cx="200" cy="200" r="78" fill="none" stroke="#0A0A0A" stroke-opacity="0.12" stroke-width="1" />
+              <circle cx="200" cy="200" r="175" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+              <circle cx="200" cy="200" r="140" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 6" />
+              <circle cx="200" cy="200" r="78" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
 
-              <line x1="200" y1="15" x2="200" y2="385" stroke="#0A0A0A" stroke-opacity="0.08" stroke-width="1" />
-              <line x1="15" y1="200" x2="385" y2="200" stroke="#0A0A0A" stroke-opacity="0.08" stroke-width="1" />
+              <line x1="200" y1="15" x2="200" y2="385" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
+              <line x1="15" y1="200" x2="385" y2="200" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
 
               <g class="orbit-group">
-                <line x1="200" y1="200" x2="200" y2="60" stroke="#0A0A0A" stroke-opacity="0.2" stroke-width="1" />
-                <line x1="200" y1="200" x2="321.24" y2="270" stroke="#0A0A0A" stroke-opacity="0.2" stroke-width="1" />
-                <line x1="200" y1="200" x2="78.76" y2="270" stroke="#0A0A0A" stroke-opacity="0.2" stroke-width="1" />
+                <line x1="200" y1="200" x2="200" y2="60" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
+                <line x1="200" y1="200" x2="321.24" y2="270" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
+                <line x1="200" y1="200" x2="78.76" y2="270" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
 
-                <rect x="194" y="54" width="12" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5" />
-                <rect x="315.24" y="264" width="12" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5" />
-                <rect x="72.76" y="264" width="12" height="12" fill="#0A0A0A" />
+                <rect x="194" y="54" width="12" height="12" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" />
+                <rect x="315.24" y="264" width="12" height="12" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" />
+                <rect x="72.76" y="264" width="12" height="12" fill="currentColor" />
               </g>
 
-              <rect x="192" y="192" width="16" height="16" fill="#0A0A0A" />
+              <rect x="192" y="192" width="16" height="16" fill="currentColor" />
             </svg>
 
             <div class="topology-meta">
@@ -207,12 +207,12 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="name">NOMBRE</label>
-                <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required />
               </div>
 
               <div class="field">
                 <label for="email">EMAIL</label>
-                <input id="email" name="email" type="email" placeholder="tu@correo.com" required />
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required />
               </div>
             </div>
 
@@ -250,12 +250,12 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    var copyBtn = document.getElementById("copy-email");
-    copyBtn.addEventListener("click", function () {
+    const copyBtn = document.getElementById("copy-email");
+    copyBtn.addEventListener("click", () => {
       if (navigator.clipboard) {
-        navigator.clipboard.writeText("email@alvarolr.com").then(function () {
+        navigator.clipboard.writeText("email@alvarolr.com").then(() => {
           copyBtn.textContent = "COPIADO // EMAIL@ALVAROLR.COM";
-          setTimeout(function () {
+          setTimeout(() => {
             copyBtn.textContent = "COPIAR EMAIL@ALVAROLR.COM";
           }, 2000);
         });
@@ -265,12 +265,13 @@
     fetch("https://app.alvarolr.com/api/collect", {
       method: "POST",
       headers: { "content-type": "application/json" },
+      keepalive: true,
       body: JSON.stringify({
         site: location.hostname || "alvarolr.com",
         path: location.pathname || "/",
         referrer: document.referrer || ""
       })
-    }).catch(function () {});
+    }).catch(() => {});
   </script>
 </body>
 </html>
